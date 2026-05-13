@@ -1,8 +1,7 @@
 package edu.upc.eetac.dsa.db.orm;
 
 import edu.upc.eetac.dsa.db.orm.Session;
-import edu.upc.eetac.dsa.util.ObjectHelper;
-import edu.upc.eetac.dsa.util.QueryHelper;
+import edu.upc.eetac.dsa.db.orm.util.*;
 
 import java.sql.*;
 import java.util.HashMap;
@@ -28,8 +27,7 @@ public class SessionImpl implements Session {
 
         try {
             pstm = conn.prepareStatement(insertQuery);
-            pstm.setObject(1, 0);
-            int i = 2;
+            int i = 1;
 
             for (String field: ObjectHelper.getFields(entity)) {
                 pstm.setObject(i++, ObjectHelper.getter(entity, field));
@@ -48,33 +46,49 @@ public class SessionImpl implements Session {
     }
 
     @Override
+//    public Object get(Class theClass, int ID) {
+//        return null;
+//    }
+
     public Object get(Class theClass, Object ID) {
-        return null;
-    }
 
-    public Object get(Class theClass, int ID) {
-/*
-        String sql = QueryHelper.createQuerySELECT(theClass);
+        String sql = "SELECT * FROM " + theClass.getSimpleName() + " WHERE nombre = ?";
 
-        Object o = theClass.newInstance();
+        try {
+            PreparedStatement pstm = conn.prepareStatement(sql);            // 2. Metemos el ID (que en tu caso es el texto "IndianaJones") en el interrogante
+            pstm.setObject(1, ID);
 
+            // 3. Ejecutamos la consulta en MariaDB
+            ResultSet rs  = pstm.executeQuery();
 
-        ResultSet res = null;
+            // 4. Si la base de datos nos devuelve al usuario...
+            if (rs.next()) {
+                // Creamos un objeto Usuario vacío usando Java Reflection
+                Object o = theClass.getDeclaredConstructor().newInstance();
 
-        ResultSetMetaData rsmd = res.getMetaData();
+                // Analizamos cuántas columnas nos ha devuelto MariaDB
+                ResultSetMetaData rsmd = rs.getMetaData();
+                int numColumns = rsmd.getColumnCount();
 
-        int numColumns = rsmd.getColumnCount();
-        int i=0;
+                // Bucle para ir columna por columna (nombre, password, correo)
+                for (int i = 1; i <= numColumns; i++) {
+                    String columnName = rsmd.getColumnName(i); // ej: "nombre"
+                    Object value = rs.getObject(i);            // ej: "IndianaJones"
 
-        while (i<numColumns) {
-            String key = rsmd.getColumnName(i);
-            String value = res.getObject(i);
+                    // Usamos el ObjectHelper del profe para inyectar el valor en el objeto
+                    ObjectHelper.setter(o, columnName, value);
+                }
 
-            ObjectHelper.setter(o, key, value);
+                // Devolvemos el objeto lleno con los datos de la base de datos
+                return o;
+            }
 
+        } catch (Exception e) {
+            System.err.println("Error interno al intentar leer de la base de datos:");
+            e.printStackTrace();
         }
 
-*/
+        // Si falla o no encuentra al usuario, devuelve null
         return null;
     }
 

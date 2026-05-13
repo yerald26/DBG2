@@ -1,6 +1,6 @@
 package edu.upc.eetac.dsa.db.orm;
-import edu.upc.eetac.dsa.db.orm.model.Employee;
-import edu.upc.eetac.dsa.util.ObjectHelper;
+import edu.upc.eetac.dsa.db.orm.model.Usuario;
+import edu.upc.eetac.dsa.db.orm.util.ObjectHelper;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -11,25 +11,24 @@ public class ObjectHelperTest {
 
     @Test
     public void setterTest() throws NoSuchFieldException, InvocationTargetException, IllegalAccessException {
-        Employee e = new Employee("id1","nom", "", 10000 );
+        Usuario e = new Usuario("nombreViejo","contraVieja", "correo@viejo.com");
 
-        e.setName("Peopito");
-        ObjectHelper.setter(e, "name", "Pepito");
-        ObjectHelper.setter(e, "surname", "Grillo");
+        ObjectHelper.setter(e, "nombre", "Pepito");
+        ObjectHelper.setter(e, "password", "321");
 
-        Assert.assertEquals("Pepito", e.getName());
-        Assert.assertEquals("Grillo", e.getSurname());
+        Assert.assertEquals("Pepito", e.getNombre());
+        Assert.assertEquals("321", e.getPassword());
 
     }
 
 
     @Test
     public void getterTest() throws NoSuchFieldException, InvocationTargetException, IllegalAccessException {
-        Employee e = new Employee("Pepito","Grillo", "",10000 );
+        Usuario e = new Usuario("Pepito","Grillo", "pepito@grillo.com" );
 
 
-        String userName = (String) ObjectHelper.getter(e, "name");
-        String userSurname = (String) ObjectHelper.getter(e, "surname");
+        String userName = (String) ObjectHelper.getter(e, "nombre");
+        String userSurname = (String) ObjectHelper.getter(e, "password");
 
 
         Assert.assertEquals("Pepito", userName);

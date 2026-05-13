@@ -2,23 +2,21 @@ package edu.upc.eetac.dsa.db.orm.dao;
 
 import edu.upc.eetac.dsa.db.orm.FactorySession;
 import edu.upc.eetac.dsa.db.orm.Session;
-import edu.upc.eetac.dsa.db.orm.dao.IEmployeeDAO;
 import edu.upc.eetac.dsa.db.orm.model.*;
 
-import java.sql.Connection;
 import java.util.HashMap;
 import java.util.List;
 
-public class EmployeeDAOImpl implements IEmployeeDAO {
+public class UsuarioDAOImpl implements IUsuarioDAO {
 
 
-    public int addEmployee(String name, String surname, double salary) {
+    public void addUsuario(String nombre, String password, String correo) {
         Session session = null;
         int employeeID = 0;
         try {
             session = FactorySession.openSession();
-            Employee employee = new Employee(name, surname, "",salary);
-            session.save(employee);
+            Usuario usuario = new Usuario(nombre, password, correo);
+            session.save(usuario);
         }
         catch (Exception e) {
             // LOG
@@ -26,17 +24,15 @@ public class EmployeeDAOImpl implements IEmployeeDAO {
         finally {
             session.close();
         }
-
-        return employeeID;
     }
 
 
-    public Employee getEmployee(int employeeID) {
+    public Usuario getUsuario(String nombre) {
         Session session = null;
-        Employee employee = null;
+        Usuario usuario = null;
         try {
             session = FactorySession.openSession();
-            employee = (Employee)session.get(Employee.class, employeeID);
+            usuario = (Usuario)session.get(Usuario.class, nombre);
         }
         catch (Exception e) {
             // LOG
@@ -45,20 +41,20 @@ public class EmployeeDAOImpl implements IEmployeeDAO {
             session.close();
         }
 
-        return employee;
+        return usuario;
     }
 
 
-    public void updateEmployee(int employeeID, String name, String surname, double salary) {
-        Employee employee  = this.getEmployee(employeeID);
-        employee.setName(name);
-        employee.setSurname(surname);
-        employee.setSalary(salary);
+    public void updateUsuario(String nombre, String newPassword, String newCorreo) {
+        Usuario usuario = this.getUsuario(nombre);
+        usuario.setNombre(nombre);
+        usuario.setPassword(newPassword);
+        usuario.setCorreo(newCorreo);
 
         Session session = null;
         try {
             session = FactorySession.openSession();
-            session.update(employee);
+            session.update(usuario);
         }
         catch (Exception e) {
             // LOG
@@ -69,12 +65,12 @@ public class EmployeeDAOImpl implements IEmployeeDAO {
     }
 
 
-    public void deleteEmployee(int employeeID) {
-        Employee employee = this.getEmployee(employeeID);
+    public void deleteUsuario(String nombre) {
+        Usuario usuario = this.getUsuario(nombre);
         Session session = null;
         try {
             session = FactorySession.openSession();
-            session.delete(employee);
+            session.delete(usuario);
         }
         catch (Exception e) {
             // LOG
@@ -86,12 +82,12 @@ public class EmployeeDAOImpl implements IEmployeeDAO {
     }
 
 
-    public List<Employee> getEmployees() {
+    public List<Usuario> getUsuarios() {
         Session session = null;
-        List<Employee> employeeList=null;
+        List<Usuario> usuarioList =null;
         try {
             session = FactorySession.openSession();
-            employeeList = session.findAll(Employee.class);
+            usuarioList = session.findAll(Usuario.class);
         }
         catch (Exception e) {
             // LOG
@@ -99,18 +95,18 @@ public class EmployeeDAOImpl implements IEmployeeDAO {
         finally {
             session.close();
         }
-        return employeeList;
+        return usuarioList;
     }
 
 
-    public List<Employee> getEmployeeByDept(int deptID) {
+    public List<Usuario> getEmployeeByDept(int deptID) {
 
         // SELECT e.name, d.name FROM Employees e, DEpt d WHERE e.deptId = d.ID AND e.edat>87 AND ........
 
 //        Connection c =
 
         Session session = null;
-        List<Employee> employeeList=null;
+        List<Usuario> usuarioList =null;
         try {
             session = FactorySession.openSession();
 
@@ -118,7 +114,7 @@ public class EmployeeDAOImpl implements IEmployeeDAO {
             HashMap<String, Integer> params = new HashMap<String, Integer>();
             params.put("deptID", deptID);
 
-            employeeList = session.findAll(Employee.class, params);
+            usuarioList = session.findAll(Usuario.class, params);
         }
         catch (Exception e) {
             // LOG
@@ -126,7 +122,7 @@ public class EmployeeDAOImpl implements IEmployeeDAO {
         finally {
             session.close();
         }
-        return employeeList;
+        return usuarioList;
     }
 
     /*

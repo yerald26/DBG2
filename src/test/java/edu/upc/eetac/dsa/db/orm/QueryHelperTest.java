@@ -2,7 +2,7 @@ package edu.upc.eetac.dsa.db.orm;
 
 import edu.upc.eetac.dsa.db.orm.model.*;
 
-import edu.upc.eetac.dsa.util.QueryHelper;
+import edu.upc.eetac.dsa.db.orm.util.*;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -15,8 +15,8 @@ public class QueryHelperTest {
     public void testQueryINSERT() {
 /*        Assert.assertEquals("INSERT INTO Employee (ID, name, surname, address, birthDay, salary) VALUES (?, ?, ?, ?, ?, ?)",
                 QueryHelper.createQueryINSERT(new Employee("Juan", "lopez", 333333)));*/
-        Assert.assertEquals("INSERT INTO Employee (ID, name, surname, address, birthDay, genere, salary) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                QueryHelper.createQueryINSERT(new Employee("Juan", "lopez", "juan@upc.edu", 333333)));
+        Assert.assertEquals("INSERT INTO Usuario (nombre, password, correo) VALUES (?, ?, ?)",
+                QueryHelper.createQueryINSERT(new Usuario("Juan", "654", "juan@upc.edu")));
 
     }
 
@@ -37,7 +37,7 @@ public class QueryHelperTest {
     @Test
     public void testQuerySELECT() {
         Assert.assertEquals("SELECT * FROM Employee WHERE ID = ?",
-                QueryHelper.createQuerySELECT(new Employee("Juan", "lopez", "",333333)));
+                QueryHelper.createQuerySELECT(new Usuario("Juan", "lopez", "juan@upc.edu")));
     }
 
     @Test
@@ -53,7 +53,7 @@ public class QueryHelperTest {
         hs.put("username", "toni");
 
         Assert.assertEquals("SELECT * FROM Employee WHERE 1=1 AND username=?",
-                QueryHelper.createSelectFindAll(Employee.class, hs));
+                QueryHelper.createSelectFindAll(Usuario.class, hs));
     }
 
     @Test
@@ -63,7 +63,7 @@ public class QueryHelperTest {
         hs.put("categoria", "defensa");
         hs.put("color", "rojo");
 
-        String theQuery = QueryHelper.createSelectFindAll(Employee.class, hs);
+        String theQuery = QueryHelper.createSelectFindAll(Usuario.class, hs);
         System.out.println(theQuery);
         Assert.assertEquals("SELECT * FROM Employee WHERE 1=1 AND color=? AND categoria=?", theQuery);
     }

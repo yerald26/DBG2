@@ -9,14 +9,12 @@ public class DBJDBC2 extends DBJDBC{
         Connection connection = DBUtils.getConnection();
 
         // SQL INJECTION
-        String theQuery = "INSERT INTO User (ID, lastName, firstName, address, city, password) VALUES (0, ?, ?, ?,?)";
-        // log.debug
+        String theQuery = "INSERT INTO usuario (nombre, password, correo) VALUES ( ?, ?, ?)";        // log.debug
 
         PreparedStatement statement1  =  connection.prepareStatement(theQuery);
-        statement1.setString(1, "McDonald's");
-        statement1.setString(2, ";DROP TABLES;");
-        statement1.setString(3, "PREPAREDLAddress");
-        statement1.setString(4, "DJKASJK");
+        statement1.setString(1, "Montes");
+        statement1.setString(2, "456");
+        statement1.setString(3, "montes@gmail.com");
 
         // a = b / 0  - null.method();
 
@@ -24,12 +22,30 @@ public class DBJDBC2 extends DBJDBC{
         statement1.execute();
         /// NULLPOINTER ??
 
-
         connection.close();
 
     }
 
+    public static void findAll() throws Exception {
+        Connection connection = DBUtils.getConnection();
+        Statement statement = connection.createStatement();
 
+        // Hacemos una consulta para leer toda tu tabla 'usuario'
+        ResultSet rs = statement.executeQuery("SELECT * FROM usuario");
+
+        System.out.println("\n--- LISTA DE USUARIOS EN LA BBDD ---");
+
+        // Recorremos fila por fila lo que nos devuelve MariaDB
+        while (rs.next()) {
+            String nombre = rs.getString("nombre");
+            String password = rs.getString("password");
+            String correo = rs.getString("correo");
+
+            System.out.println("Nombre: " + nombre + " | Pass: " + password + " | Correo: " + correo);
+        }
+
+        connection.close();
+    }
 
     public static void main(String[] args) throws Exception {
         insert();

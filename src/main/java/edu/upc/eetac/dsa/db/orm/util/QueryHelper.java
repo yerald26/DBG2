@@ -1,5 +1,6 @@
-package edu.upc.eetac.dsa.util;
-
+package edu.upc.eetac.dsa.db.orm.util;
+import edu.upc.eetac.dsa.db.orm.util.QueryHelper;
+import edu.upc.eetac.dsa.db.orm.util.ObjectHelper; // Haz lo mismo para el ObjectHelper si lo metiste en la misma carpeta
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -12,19 +13,20 @@ public class QueryHelper {
         sb.append(entity.getClass().getSimpleName()).append(" ");
         sb.append("(");
 
-        String [] fields = edu.upc.eetac.dsa.util.ObjectHelper.getFields(entity);
+        String [] fields = ObjectHelper.getFields(entity);
 
-        sb.append("ID");
-        for (String field: fields) {
-            if (!field.equals("ID")) sb.append(", ").append(field);
+        sb.append(fields[0]);
+        for (int i = 1; i < fields.length; i++) {
+            sb.append(", ").append(fields[i]);
         }
         sb.append(") VALUES (?");
 
-        for (String field: fields) {
-            if (!field.equals("ID"))  sb.append(", ?");
+        // Construimos los interrogantes: (?, ?, ?)
+        for (int i = 1; i < fields.length; i++) {
+            sb.append(", ?");
         }
         sb.append(")");
-        // INSERT INTO User (ID, lastName, firstName, address, city) VALUES (0, ?, ?, ?,?)
+
         return sb.toString();
     }
 
